@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudVault - Premium S3 Photo Gallery</title>
+  <link rel="stylesheet" href="index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 17C22 19.7614 19.7614 22 17 22H7C4.23858 22 2 19.7614 2 17C2 14.5028 3.83447 12.4334 6.22384 12.0461C6.07722 11.5542 6 11.0366 6 10.5C6 7.46243 8.46243 5 11.5 5C13.8821 5 15.9189 6.51614 16.697 8.65345C17.0674 8.24151 17.5878 7.97398 18.1667 7.97398C19.2712 7.97398 20.1667 8.86941 20.1667 9.97398C20.1667 10.4674 19.9881 10.919 19.6953 11.2676C21.0506 12.0125 22 13.4116 22 15.0116V17Z" fill="url(#paint0_linear)"/>
+          <defs>
+            <linearGradient id="paint0_linear" x1="2" y1="5" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3B82F6"/>
+              <stop offset="1" stop-color="#8B5CF6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <h1>CloudVault</h1>
+      </div>
+      <button id="uploadBtn" class="btn primary-btn">+ Upload Photo</button>
+    </header>
+
+    <main class="gallery-container">
+      <div class="upload-section hidden" id="uploadSection">
+        <div class="upload-area" id="dropZone">
+          <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <p>Drag & Drop your photos here</p>
+          <span class="or-text">or</span>
+          <button class="btn secondary-btn" onclick="document.getElementById('fileInput').click()">Browse Files</button>
+          <input type="file" id="fileInput" accept="image/*" class="hidden">
+          
+          <div class="folder-input-wrapper">
+            <input type="text" id="folderInput" placeholder="Save to folder (e.g. vacation) [Optional]" class="folder-input">
+          </div>
+        </div>
+        <div class="progress-container hidden" id="progressContainer">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="progress-text">Uploading to S3... <span id="progressPercent">0%</span></p>
+        </div>
+      </div>
+
+      <div class="folder-navigation" id="folderNav">
+        <!-- Breadcrumb navigation injected by JS -->
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Images will be injected here by JS -->
+        <div class="loading-state" id="loadingState">
+          <div class="spinner"></div>
+          <p>Loading your gallery from S3...</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox hidden" id="lightbox">
+      <span class="close-btn" id="closeLightbox">&times;</span>
+      <button class="btn danger-btn lightbox-delete-btn" id="deleteImgBtn">Delete Photo</button>
+      <img class="lightbox-content" id="lightboxImg">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
